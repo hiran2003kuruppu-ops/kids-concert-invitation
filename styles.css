@@ -1,0 +1,1429 @@
+:root {
+  --sky-top: #0ea5e9;
+  --sky-mid: #7dd3fc;
+  --sky-peach: #fbcfe8;
+  --sky-gold: #fef08a;
+  --gold: #ffd166;
+  --pink: #ff6b9d;
+  --mint: #34d399;
+  --card-bg: #fffdf8;
+  --card-ink: #271845;
+  --card-muted: #5d4d82;
+  --wood: #683e26;
+  --wood-light: #a26b46;
+  --wood-dark: #412414;
+  --curtain: #9f1239;
+  --curtain-light: #e11d48;
+  --shadow-lg: 0 26px 65px rgba(15, 42, 34, 0.38);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #ffffff;
+  background: linear-gradient(
+    180deg,
+    var(--sky-top) 0%,
+    var(--sky-mid) 36%,
+    var(--sky-peach) 68%,
+    var(--sky-gold) 100%
+  );
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* =========================================
+   COLORFUL SKY, RAINBOW, CLOUDS & GRASSY MEADOW
+   ========================================= */
+.effects-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 38;
+}
+
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Soft pastel rainbow arching across the sky */
+.rainbow-arc {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  width: min(145vw, 1180px);
+  height: min(145vw, 1180px);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 48%,
+    rgba(192, 132, 252, 0.22) 50%,
+    rgba(96, 165, 250, 0.24) 52.5%,
+    rgba(74, 222, 128, 0.22) 55%,
+    rgba(250, 204, 21, 0.25) 57.5%,
+    rgba(251, 146, 60, 0.24) 60%,
+    rgba(244, 114, 182, 0.24) 62.5%,
+    transparent 65%
+  );
+  filter: blur(5px);
+  opacity: 0.92;
+}
+
+/* Warm golden sun glow */
+.sun-glow {
+  position: absolute;
+  top: 5%;
+  left: 8%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #ffffff 0%, #fef08a 45%, #facc15 80%, rgba(250, 204, 21, 0) 100%);
+  box-shadow: 0 0 60px 22px rgba(254, 240, 138, 0.65), 0 0 130px 45px rgba(253, 224, 71, 0.35);
+  animation: sunPulse 5s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* Fluffy Clouds */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+  filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.2));
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  top: 10%;
+  left: -160px;
+  width: 150px;
+  height: 46px;
+  animation: cloudDrift 38s linear infinite;
+}
+.cloud-1::before { width: 66px; height: 66px; top: -28px; left: 22px; }
+.cloud-1::after { width: 52px; height: 52px; top: -18px; right: 24px; }
+
+.cloud-2 {
+  top: 21%;
+  right: -180px;
+  width: 185px;
+  height: 52px;
+  opacity: 0.72;
+  animation: cloudDriftReverse 46s linear infinite;
+}
+.cloud-2::before { width: 78px; height: 78px; top: -34px; left: 32px; }
+.cloud-2::after { width: 60px; height: 60px; top: -22px; right: 28px; }
+
+.cloud-3 {
+  top: 7%;
+  left: 40%;
+  width: 120px;
+  height: 36px;
+  opacity: 0.55;
+  animation: cloudDrift 54s linear infinite -18s;
+}
+.cloud-3::before { width: 52px; height: 52px; top: -22px; left: 18px; }
+.cloud-3::after { width: 42px; height: 42px; top: -16px; right: 16px; }
+
+@keyframes cloudDrift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 280px)); }
+}
+
+@keyframes cloudDriftReverse {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-100vw - 300px)); }
+}
+
+.stars-layer,
+.ambient-notes {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  animation: twinkle var(--twinkle-dur, 3s) ease-in-out infinite var(--twinkle-delay, 0s);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.75); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+
+.float-note {
+  position: absolute;
+  bottom: 18vh;
+  color: rgba(255, 255, 255, 0.58);
+  text-shadow: 0 2px 8px rgba(109, 40, 217, 0.25);
+  font-size: var(--note-size, 22px);
+  animation: floatNoteUp var(--note-dur, 11s) linear infinite var(--note-delay, 0s);
+}
+
+@keyframes floatNoteUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: 0.72; }
+  85% { opacity: 0.45; }
+  100% {
+    transform: translateY(-90dvh) translateX(var(--note-drift, 32px)) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   LUSH LAYERED GRASSY MEADOW & WILDFLOWERS
+   ========================================= */
+.meadow-landscape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(210px, 34dvh, 330px);
+  pointer-events: none;
+}
+
+.meadow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.grass-blades-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.grass-tuft {
+  position: absolute;
+  bottom: var(--g-bottom, 0px);
+  left: var(--g-left, 50%);
+  transform-origin: bottom center;
+  animation: grassSway var(--g-dur, 3.6s) ease-in-out infinite alternate var(--g-delay, 0s);
+}
+
+@keyframes grassSway {
+  0% { transform: rotate(-4deg); }
+  100% { transform: rotate(5deg); }
+}
+
+.meadow-flower {
+  position: absolute;
+  bottom: var(--fl-bottom, 18px);
+  left: var(--fl-left, 20%);
+  font-size: var(--fl-size, 22px);
+  transform-origin: bottom center;
+  filter: drop-shadow(0 3px 5px rgba(20, 83, 45, 0.35));
+  animation: grassSway var(--fl-dur, 4s) ease-in-out infinite alternate var(--fl-delay, 0s);
+}
+
+/* Live realistic butterflies fluttering around the meadow on page 1 */
+.meadow-butterflies {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  transition: opacity 0.6s ease;
+}
+
+.meadow-butterflies.is-hidden {
+  opacity: 0;
+}
+
+.meadow-roamer {
+  position: fixed;
+  left: var(--mr-x, 20vw);
+  top: var(--mr-y, 65vh);
+  width: var(--mr-size, 52px);
+  height: var(--mr-size, 44px);
+  filter: drop-shadow(0 8px 14px rgba(15, 42, 34, 0.28));
+  animation: roamMeadow var(--mr-dur, 11s) ease-in-out infinite alternate var(--mr-delay, 0s);
+}
+
+.meadow-roamer .wing-left,
+.meadow-roamer .wing-right {
+  animation-duration: var(--mr-flap, 0.34s);
+}
+
+@keyframes roamMeadow {
+  0% {
+    transform: translate(0, 0) rotate(var(--mr-rot1, -10deg)) scale(0.95);
+  }
+  33% {
+    transform: translate(var(--mr-dx1, 45px), var(--mr-dy1, -38px)) rotate(var(--mr-rot2, 12deg)) scale(1.06);
+  }
+  66% {
+    transform: translate(var(--mr-dx2, -25px), var(--mr-dy2, -70px)) rotate(var(--mr-rot1, -14deg)) scale(1);
+  }
+  100% {
+    transform: translate(var(--mr-dx3, 60px), var(--mr-dy3, -22px)) rotate(var(--mr-rot2, 8deg)) scale(1.04);
+  }
+}
+
+/* =========================================
+   TOP UTILITY CONTROLS
+   ========================================= */
+.top-controls {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+  z-index: 50;
+}
+
+.icon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(45, 22, 92, 0.72);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-pill:hover {
+  background: rgba(68, 32, 134, 0.9);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.icon-pill.hidden-pill {
+  display: none;
+}
+
+/* =========================================
+   MAIN STAGE
+   ========================================= */
+.stage {
+  position: relative;
+  z-index: 15;
+  flex: 1;
+  width: 100%;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 58px 16px 36px;
+}
+
+/* =========================================
+   STAGE 1 & 2: GARDEN WINDOW & SPOTLIGHTS
+   ========================================= */
+.window-scene {
+  position: relative;
+  width: min(92vw, 390px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.window-scene.is-card-shown {
+  opacity: 0;
+  transform: scale(1.16);
+  pointer-events: none;
+  position: absolute;
+}
+
+.window-halo-back {
+  position: absolute;
+  width: 340px;
+  height: 390px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 150, 0.52) 0%, rgba(255, 135, 185, 0.22) 48%, transparent 74%);
+  filter: blur(20px);
+  transition: transform 1s ease, opacity 1s ease;
+  pointer-events: none;
+}
+
+.window-scene.is-opening .window-halo-back {
+  transform: scale(2.1);
+  opacity: 1;
+}
+
+.window-spotlights {
+  position: absolute;
+  inset: -120px -100px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.window-scene.is-opening .window-spotlights {
+  opacity: 1;
+}
+
+.beam {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 220px;
+  height: 460px;
+  transform-origin: top center;
+  background: linear-gradient(180deg, rgba(255, 243, 176, 0.55) 0%, rgba(255, 154, 196, 0.14) 65%, transparent 100%);
+  clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+  filter: blur(10px);
+}
+
+.beam-1 { transform: translate(-50%, -20%) rotate(-24deg); }
+.beam-2 { transform: translate(-50%, -20%) rotate(24deg); }
+
+.window-parallax {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.18s ease-out;
+}
+
+/* Garden Cottage Window Frame */
+.window-frame {
+  position: relative;
+  width: 274px;
+  height: 334px;
+  border-radius: 137px 137px 14px 14px;
+  border: 12px solid var(--wood);
+  box-shadow:
+    inset 0 0 0 3px var(--wood-light),
+    0 24px 55px rgba(17, 56, 36, 0.42),
+    0 0 42px rgba(255, 232, 145, 0.35);
+  background: #231144;
+  perspective: 1200px;
+  overflow: visible;
+}
+
+/* Climbing Garden Vines */
+.window-vines {
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.vine-leaf {
+  position: absolute;
+  font-size: 22px;
+  filter: drop-shadow(0 3px 5px rgba(20, 83, 45, 0.35));
+}
+
+.vine-leaf.v1 { top: 44px; left: -12px; transform: rotate(-22deg); }
+.vine-leaf.v2 { top: 108px; left: -15px; transform: rotate(15deg); }
+.vine-leaf.v3 { top: 76px; left: -14px; font-size: 20px; }
+.vine-leaf.v4 { top: 52px; right: -12px; transform: rotate(24deg); }
+.vine-leaf.v5 { top: 96px; right: -14px; font-size: 20px; }
+
+.arch-keystone {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffe29a, #f59e0b);
+  color: #4a2411;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 8;
+}
+
+/* Warm Golden Concert Stage Interior */
+.window-interior {
+  position: absolute;
+  inset: 0;
+  border-radius: 125px 125px 4px 4px;
+  background: radial-gradient(circle at 50% 45%, #fffef2 0%, #ffe07d 34%, #ff82a9 74%, #7c3aed 100%);
+  overflow: hidden;
+  opacity: 0.42;
+  transition: opacity 0.75s ease;
+}
+
+.window-scene.is-opening .window-interior {
+  opacity: 1;
+}
+
+.interior-sunbeams {
+  position: absolute;
+  inset: -45%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.28) 0deg 12deg,
+    transparent 12deg 24deg
+  );
+  animation: spinSlow 16s linear infinite;
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+.interior-stage-glow {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 45%;
+  background: radial-gradient(ellipse at bottom, rgba(255, 255, 255, 0.72), transparent 72%);
+}
+
+.interior-note {
+  position: absolute;
+  font-size: 24px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(255, 120, 0, 0.75);
+  animation: interiorFloat 2.6s ease-in-out infinite;
+}
+
+.interior-note.n1 { left: 22%; top: 34%; animation-delay: 0s; }
+.interior-note.n2 { right: 20%; top: 26%; animation-delay: 0.5s; }
+.interior-note.n3 { left: 48%; top: 20%; animation-delay: 0.9s; }
+.interior-note.n4 { left: 44%; top: 56%; animation-delay: 1.3s; }
+
+@keyframes interiorFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-11px) scale(1.16); }
+}
+
+/* Velvet Curtains inside window */
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--curtain) 0px,
+    var(--curtain-light) 12px,
+    var(--curtain) 24px
+  );
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.curtain-left {
+  left: 0;
+  border-top-left-radius: 124px;
+  clip-path: polygon(0 0, 100% 0, 84% 52%, 100% 100%, 0 100%);
+}
+
+.curtain-right {
+  right: 0;
+  border-top-right-radius: 124px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 16% 52%);
+}
+
+.window-scene.is-opening .curtain-left { transform: translateX(-74%) skewX(-4deg); }
+.window-scene.is-opening .curtain-right { transform: translateX(74%) skewX(4deg); }
+
+/* 3D Swinging Glass Shutters */
+.window-shutter {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 4;
+  background: linear-gradient(155deg, rgba(224, 242, 254, 0.42), rgba(167, 243, 208, 0.22));
+  border: 5px solid var(--wood-light);
+  box-shadow: inset 0 0 22px rgba(255, 255, 255, 0.38);
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 10px;
+  backdrop-filter: blur(3px);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: visible;
+}
+
+.shutter-left {
+  left: 0;
+  border-radius: 125px 0 0 4px;
+  transform-origin: left center;
+}
+
+.shutter-right {
+  right: 0;
+  border-radius: 0 125px 4px 0;
+  transform-origin: right center;
+}
+
+.pane {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 62%);
+}
+
+.pane::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%);
+  animation: glassGlint 5.5s ease-in-out infinite;
+}
+
+@keyframes glassGlint {
+  0%, 70% { transform: translateX(-60%); }
+  100% { transform: translateX(80%); }
+}
+
+.shutter-left .pane:first-child { border-top-left-radius: 104px; }
+.shutter-right .pane:first-child { border-top-right-radius: 104px; }
+
+.shutter-knob {
+  position: absolute;
+  top: 52%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff6c2, #eab308);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.shutter-left .shutter-knob { right: 6px; }
+.shutter-right .shutter-knob { left: 6px; }
+
+.window-scene.is-opening .shutter-left { transform: rotateY(-128deg); }
+.window-scene.is-opening .shutter-right { transform: rotateY(128deg); }
+
+/* Flower Box Window Sill */
+.window-sill {
+  position: absolute;
+  bottom: -20px;
+  left: -22px;
+  right: -22px;
+  height: 24px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--wood-light), var(--wood-dark));
+  box-shadow: 0 10px 22px rgba(20, 83, 45, 0.4);
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 14px 8px;
+  z-index: 6;
+}
+
+.sill-flower {
+  font-size: 20px;
+  transform: translateY(-6px);
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+}
+
+/* =========================================
+   HERO REALISTIC BUTTERFLY (STAGE 1)
+   ========================================= */
+.hero-butterfly-btn {
+  position: relative;
+  margin-top: -214px;
+  z-index: 16;
+  background: none;
+  border: none;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  color: #fff;
+  font-family: inherit;
+  outline: none;
+}
+
+.hero-butterfly-btn:hover .hero-butterfly {
+  transform: scale(1.07) translateY(-6px);
+}
+
+.butterfly-aura {
+  position: absolute;
+  top: 0;
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), rgba(56, 189, 248, 0.25) 54%, transparent 76%);
+  animation: pulseAura 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseAura {
+  0%, 100% { transform: scale(0.92); opacity: 0.72; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+
+.hero-butterfly {
+  display: block;
+  width: 164px;
+  height: 136px;
+  filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.38));
+  animation: heroHover 3.1s ease-in-out infinite;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+@keyframes heroHover {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-11px) rotate(3deg); }
+}
+
+.butterfly-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wing {
+  transform-box: fill-box;
+}
+
+.wing-left {
+  transform-origin: right center;
+  animation: flapLeft 0.48s ease-in-out infinite alternate;
+}
+
+.wing-right {
+  transform-origin: left center;
+  animation: flapRight 0.48s ease-in-out infinite alternate;
+}
+
+@keyframes flapLeft {
+  0% { transform: perspective(280px) rotateY(0deg); }
+  100% { transform: perspective(280px) rotateY(66deg); }
+}
+
+@keyframes flapRight {
+  0% { transform: perspective(280px) rotateY(0deg); }
+  100% { transform: perspective(280px) rotateY(-66deg); }
+}
+
+.window-scene.is-opening .hero-butterfly {
+  transform: translateY(-150px) scale(0.35) rotate(16deg);
+  opacity: 0;
+}
+
+.window-scene.is-opening .butterfly-aura,
+.window-scene.is-opening .tap-prompt,
+.window-scene.is-opening .scene-caption {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.tap-prompt {
+  position: relative;
+  overflow: hidden;
+  margin-top: 84px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(49, 20, 96, 0.86), rgba(190, 24, 93, 0.84));
+  border: 2px solid rgba(255, 232, 165, 0.85);
+  backdrop-filter: blur(10px);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.06rem;
+  letter-spacing: 0.02em;
+  color: #fffdf5;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+  animation: promptBounce 2.1s ease-in-out infinite;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.prompt-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: shimmerSweep 3s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0%, 45% { transform: translateX(-100%); }
+  100% { transform: translateX(130%); }
+}
+
+@keyframes promptBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.scene-caption {
+  margin: 14px 0 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 83, 45, 0.62);
+  backdrop-filter: blur(6px);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #fffef5;
+  letter-spacing: 0.02em;
+  text-align: center;
+  transition: opacity 0.35s ease;
+}
+
+/* =========================================
+   FLYING SWARM LAYER
+   ========================================= */
+.butterfly-swarm {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 34;
+  overflow: hidden;
+}
+
+.swarm-butterfly {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 50px;
+  height: 44px;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 12px rgba(16, 24, 40, 0.35));
+}
+
+.swarm-butterfly .wing-left,
+.swarm-butterfly .wing-right {
+  animation-duration: var(--flap-speed, 0.2s);
+}
+
+/* =========================================
+   STAGE 3: INVITATION PLAYBILL CARD
+   ========================================= */
+.invitation-wrapper {
+  position: relative;
+  width: min(94vw, 520px);
+  opacity: 0;
+  transform: translateY(42px) scale(0.86);
+  pointer-events: none;
+  transition: opacity 0.9s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 20;
+}
+
+.invitation-wrapper.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.card-butterflies {
+  position: absolute;
+  inset: -28px -20px;
+  pointer-events: none;
+  z-index: 28;
+}
+
+.ambient-card-butterfly {
+  position: absolute;
+  width: var(--cb-size, 48px);
+  height: var(--cb-size, 42px);
+  pointer-events: auto;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  filter: drop-shadow(0 6px 14px rgba(24, 8, 52, 0.32));
+  animation: cardButterflyFloat var(--cb-dur, 4.2s) ease-in-out infinite var(--cb-delay, 0s);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.ambient-card-butterfly.fluttered {
+  transform: translate(var(--fly-away-x, 45px), -85px) scale(0.6) rotate(28deg) !important;
+  opacity: 0;
+}
+
+.ambient-card-butterfly .wing-left,
+.ambient-card-butterfly .wing-right {
+  animation-duration: 0.34s;
+}
+
+@keyframes cardButterflyFloat {
+  0%, 100% { transform: translateY(0) rotate(var(--cb-rot, -8deg)); }
+  50% { transform: translateY(-11px) rotate(calc(var(--cb-rot, -8deg) + 10deg)); }
+}
+
+.invitation-card {
+  position: relative;
+  background: var(--card-bg);
+  color: var(--card-ink);
+  border-radius: 28px;
+  overflow: hidden;
+  border: 3.5px solid #ffd875;
+  box-shadow: var(--shadow-lg), 0 0 0 6px rgba(255, 255, 255, 0.36);
+}
+
+.foil-sheen {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 190, 11, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 14%, rgba(255, 107, 157, 0.15), transparent 34%),
+    radial-gradient(circle at 50% 96%, rgba(52, 211, 153, 0.16), transparent 44%);
+  pointer-events: none;
+}
+
+.card-theater-header {
+  background: linear-gradient(180deg, #3c1768 0%, #58238b 100%);
+  padding-bottom: 10px;
+  position: relative;
+}
+
+.card-bunting {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 12px;
+  height: 22px;
+}
+
+.flag {
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 20px solid var(--pink);
+  transform: translateY(8px);
+}
+
+.flag.f1 { border-top-color: #ff6b9d; }
+.flag.f2 { border-top-color: #ffd166; }
+.flag.f3 { border-top-color: #34d399; }
+.flag.f4 { border-top-color: #a78bfa; }
+.flag.f5 { border-top-color: #ff9f1c; }
+.flag.f6 { border-top-color: #38bdf8; }
+.flag.f7 { border-top-color: #ff6b9d; }
+.flag.f8 { border-top-color: #ffd166; }
+
+.marquee-lights {
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 10px;
+  padding: 0 18px;
+}
+
+.marquee-lights span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffe999;
+  box-shadow: 0 0 8px #ffd166;
+  animation: marqueeBlink 1.6s ease-in-out infinite;
+}
+
+.marquee-lights span:nth-child(even) { animation-delay: 0.8s; }
+
+@keyframes marqueeBlink {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.card-inner {
+  position: relative;
+  z-index: 2;
+  padding: 22px 24px 22px;
+  text-align: center;
+}
+
+.vip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.school-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff1c9, #ffe2f0);
+  border: 1.5px solid #ffd166;
+  color: #5a287a;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.vip-pass {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #2f1754;
+  color: #ffe38e;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.invited-kicker {
+  margin: 4px 0 4px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--card-muted);
+}
+
+.concert-title {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.95rem, 6vw, 2.55rem);
+  line-height: 1.1;
+  background: linear-gradient(135deg, #521f8a 0%, #db2777 52%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.concert-subtitle {
+  margin: 5px 0 14px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #533b7a;
+}
+
+.countdown-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.cd-box {
+  min-width: 56px;
+  padding: 7px 6px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f8f3ff, #efe4ff);
+  border: 1.5px solid #dfc8ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cd-box strong {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  color: #4c1d95;
+}
+
+.cd-box span {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #7c68a4;
+}
+
+.cd-sep { font-weight: 800; color: #b49be0; }
+
+.details-grid {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid #efe4ff;
+  box-shadow: 0 4px 14px rgba(84, 52, 130, 0.06);
+}
+
+.detail-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.detail-date .detail-icon { background: #fff0f5; }
+.detail-time .detail-icon { background: #fff7d6; }
+.detail-venue .detail-icon { background: #e8fbf8; }
+
+.detail-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.detail-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8472a5;
+}
+
+.detail-value {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--card-ink);
+  line-height: 1.3;
+}
+
+.detail-sub {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--card-muted);
+}
+
+.program-section { margin-bottom: 14px; }
+
+.program-heading {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b4e96;
+}
+
+.program-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.program-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #f5eeff;
+  border: 1px solid #e1ceff;
+  color: #4f2d80;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.concert-note {
+  padding: 11px 14px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #faf5ff 0%, #fff8ec 100%);
+  border: 1.5px dashed #d8b4fe;
+  margin-bottom: 14px;
+}
+
+.concert-note p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: #4b386f;
+  font-weight: 600;
+}
+
+.ticket-perforation {
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  margin: 4px -10px 14px;
+}
+
+.perf-line {
+  width: 100%;
+  border-top: 2px dashed #decbff;
+}
+
+.notch {
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: #ffd166;
+  flex-shrink: 0;
+}
+
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.action-btn:hover { transform: translateY(-2px); }
+.action-btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(168, 85, 247, 0.32);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #fb7185);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(14, 165, 233, 0.26);
+}
+
+.btn-ghost {
+  background: #f3ecff;
+  color: #4f357d;
+  border: 1.5px solid #e0d1ff;
+}
+
+.btn-ghost:hover { background: #eadfff; }
+
+.replay-link {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  color: #7c5eb5;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.replay-link:hover { color: #5b21b6; }
+
+/* =========================================
+   MODALS & TOAST
+   ========================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 7, 34, 0.72);
+  backdrop-filter: blur(7px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: min(95vw, 520px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: var(--card-ink);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.32rem;
+}
+
+.modal-close {
+  border: none;
+  background: #f3ecff;
+  color: var(--card-ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-desc {
+  margin: 8px 0 16px;
+  font-size: 0.9rem;
+  color: var(--card-muted);
+}
+
+.customize-form {
+  display: grid;
+  gap: 11px;
+}
+
+.customize-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.81rem;
+  font-weight: 800;
+  color: #4e3b76;
+}
+
+.customize-form input,
+.customize-form textarea,
+.customize-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #dccbff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--card-ink);
+  background: #fcfaff;
+}
+
+.customize-form input:focus,
+.customize-form textarea:focus,
+.customize-form select:focus {
+  outline: 2px solid #9d4edd;
+  border-color: transparent;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.modal-actions .btn-primary { flex: 1; }
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #1f1042;
+  color: #fff;
+  border: 1px solid rgba(255, 224, 130, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  font-size: 0.9rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================
+   RESPONSIVE & REDUCED MOTION
+   ========================================= */
+@media (max-width: 460px) {
+  .window-frame {
+    width: 238px;
+    height: 294px;
+  }
+
+  .hero-butterfly-btn { margin-top: -186px; }
+  .hero-butterfly { width: 138px; height: 114px; }
+  .tap-prompt { margin-top: 70px; font-size: 0.94rem; }
+  .card-inner { padding: 20px 16px 18px; }
+  .cd-box { min-width: 48px; }
+
+  .card-actions,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+  }
+}
