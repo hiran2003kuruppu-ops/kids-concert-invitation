@@ -14,7 +14,7 @@ const DEFAULT_CONFIG = {
   address: "Naiwala, Veyangoda",
   highlights: "🦋 Butterflies in Colours, 🎤 Kids Choir & Singing, 🎸 Live Music & Dance, 🌟 Grand Finale",
   whatsapp: "",
-  note: "Uniform Notice: All performing kids must wear the official Cambridge Pre-School uniform (white short-sleeve shirt, navy blue tie & navy blue skirt/shorts with white socks)."
+  note: "Join us for a joyful afternoon of songs, music, and colourful performances by our talented little stars!"
 };
 
 const REAL_BUTTERFLY_SPECIES = [
