@@ -117,6 +117,7 @@ const els = {
   mapBtn: document.getElementById("mapBtn"),
   shareBtn: document.getElementById("shareBtn"),
   replayBtn: document.getElementById("replayBtn"),
+  scrollDownBtn: document.getElementById("scrollDownBtn"),
   rsvpModal: document.getElementById("rsvpModal"),
   closeRsvpBtn: document.getElementById("closeRsvpBtn"),
   rsvpForm: document.getElementById("rsvpForm"),
@@ -480,10 +481,12 @@ function addSparkle(x, y, opts = {}) {
     rot: Math.random() * Math.PI * 2,
     vRot: (Math.random() - 0.5) * 0.16
   });
+  startAnimationLoop();
 }
 
 function triggerTapExplosion(x, y) {
   state.ripples.push({ x, y, radius: 10, maxRadius: 210, alpha: 0.9 });
+  startAnimationLoop();
   for (let i = 0; i < 48; i++) {
     const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.25;
     const speed = 2.2 + Math.random() * 5.6;
@@ -579,8 +582,11 @@ function startAnimationLoop() {
         ctx.rotate(p.rot);
         ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
       } else {
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 10;
+        ctx.globalAlpha = Math.max(0, p.alpha * 0.25);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = Math.max(0, p.alpha);
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
@@ -622,7 +628,16 @@ function startAnimationLoop() {
       }
     }
 
-    state.rafId = requestAnimationFrame(tick);
+    if (
+      state.ripples.length > 0 ||
+      state.particles.length > 0 ||
+      state.flyingButterflies.length > 0
+    ) {
+      state.rafId = requestAnimationFrame(tick);
+    } else {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      state.rafId = null;
+    }
   };
 
   state.rafId = requestAnimationFrame(tick);
@@ -906,6 +921,7 @@ function spawnWindowButterflies() {
       trailColor: species.foreInner
     });
   }
+  startAnimationLoop();
 }
 
 /* ---------- Interactive Ambient Butterflies Around Card ---------- */
@@ -973,6 +989,7 @@ function openInvitationSequence() {
   }, 240);
 
   setTimeout(() => {
+    document.body.classList.add("card-open");
     els.windowScene.classList.add("is-card-shown");
     els.invitationWrapper.classList.add("is-visible");
     els.invitationWrapper.setAttribute("aria-hidden", "false");
@@ -980,12 +997,15 @@ function openInvitationSequence() {
     triggerConfettiBurst();
     state.isOpened = true;
     state.isAnimating = false;
+    setTimeout(updateScrollDownVisibility, 320);
   }, 1850);
 }
 
 function replayIntro() {
   if (state.isAnimating) return;
   state.isOpened = false;
+  document.body.classList.remove("card-open");
+  els.scrollDownBtn.classList.remove("is-visible");
   els.invitationWrapper.classList.remove("is-visible");
   els.invitationWrapper.setAttribute("aria-hidden", "true");
   els.windowScene.classList.remove("is-card-shown");
@@ -994,6 +1014,15 @@ function replayIntro() {
   els.butterflySwarm.innerHTML = "";
   state.flyingButterflies = [];
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateScrollDownVisibility() {
+  if (!state.isOpened) {
+    els.scrollDownBtn.classList.remove("is-visible");
+    return;
+  }
+  const remaining = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+  els.scrollDownBtn.classList.toggle("is-visible", remaining > 44);
 }
 
 /* ---------- Parallax & Hero Sparkle Trail ---------- */
@@ -1190,7 +1219,16 @@ function init() {
   setupAutoplayMusic();
 
   state.countdownTimer = setInterval(updateCountdown, 1000);
-  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("resize", () => {
+    resizeCanvas();
+    updateScrollDownVisibility();
+  });
+  window.addEventListener("scroll", updateScrollDownVisibility, { passive: true });
+
+  els.scrollDownBtn.addEventListener("click", () => {
+    const step = Math.min(window.innerHeight * 0.72, 420);
+    window.scrollBy({ top: step, behavior: "smooth" });
+  });
 
   els.heroButterflyBtn.addEventListener("click", openInvitationSequence);
   els.replayBtn.addEventListener("click", replayIntro);
