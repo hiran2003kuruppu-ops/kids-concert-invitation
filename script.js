@@ -628,25 +628,69 @@ function startAnimationLoop() {
   state.rafId = requestAnimationFrame(tick);
 }
 
-/* ---------- Web Audio Kids' Music Box & Enchanted Chimes ---------- */
-// Cheerful 32-step kids' music-box melody in C major (frequencies in Hz, 0 = rest)
+/* ---------- Web Audio Studio Kids' Music Box & Enchanted Chimes ---------- */
+// Cheerful 64-step storybook kids' concert melody in C major (frequencies in Hz, 0 = rest)
 const KIDS_MELODY = [
-  523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 0,
-  698.46, 587.33, 493.88, 587.33, 659.25, 783.99, 523.25, 0,
-  523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 523.25,
-  587.33, 698.46, 659.25, 587.33, 523.25, 0, 392.0, 0
+  523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 523.25,
+  587.33, 698.46, 880.0, 783.99, 659.25, 587.33, 523.25, 0,
+  783.99, 880.0, 1046.5, 880.0, 783.99, 659.25, 587.33, 523.25,
+  698.46, 659.25, 587.33, 493.88, 523.25, 0, 392.0, 0,
+  523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 880.0, 783.99,
+  698.46, 783.99, 880.0, 698.46, 659.25, 587.33, 523.25, 0,
+  659.25, 783.99, 880.0, 1046.5, 987.77, 880.0, 783.99, 659.25,
+  587.33, 698.46, 659.25, 587.33, 523.25, 0, 523.25, 0
 ];
 const KIDS_BASS = [
-  261.63, 0, 392.0, 0, 349.23, 0, 392.0, 0,
-  349.23, 0, 392.0, 0, 261.63, 0, 392.0, 0,
+  261.63, 0, 392.0, 0, 220.0, 0, 329.63, 0,
+  349.23, 0, 293.66, 0, 261.63, 0, 392.0, 0,
   261.63, 0, 329.63, 0, 220.0, 0, 261.63, 0,
+  349.23, 0, 392.0, 0, 261.63, 0, 196.0, 0,
+  261.63, 0, 392.0, 0, 349.23, 0, 261.63, 0,
+  293.66, 0, 349.23, 0, 261.63, 0, 392.0, 0,
+  220.0, 0, 349.23, 0, 392.0, 0, 329.63, 0,
   349.23, 0, 392.0, 0, 261.63, 0, 196.0, 0
 ];
+const KIDS_CHORDS = {
+  0: [261.63, 329.63, 392.0],
+  8: [349.23, 440.0, 523.25],
+  16: [261.63, 329.63, 392.0],
+  24: [349.23, 392.0, 493.88],
+  32: [261.63, 329.63, 392.0],
+  40: [293.66, 349.23, 440.0],
+  48: [220.0, 261.63, 329.63],
+  56: [349.23, 392.0, 493.88]
+};
+
+let musicBus = null;
 
 function ensureAudioContext() {
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   if (!AudioContext) return null;
-  if (!state.audioCtx) state.audioCtx = new AudioContext();
+  if (!state.audioCtx) {
+    state.audioCtx = new AudioContext();
+  }
+  if (!musicBus && state.audioCtx) {
+    const master = state.audioCtx.createGain();
+    master.gain.value = 0.9;
+
+    const filter = state.audioCtx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 2600;
+
+    // Gentle dreamy echo delay for warm concert-hall feel
+    const delay = state.audioCtx.createDelay(0.5);
+    delay.delayTime.value = 0.24;
+    const delayGain = state.audioCtx.createGain();
+    delayGain.gain.value = 0.2;
+
+    filter.connect(master);
+    filter.connect(delay);
+    delay.connect(delayGain);
+    delayGain.connect(master);
+    master.connect(state.audioCtx.destination);
+
+    musicBus = filter;
+  }
   return state.audioCtx;
 }
 
@@ -663,8 +707,8 @@ function updateSoundButtonUI() {
   }
 }
 
-function playMusicNote(freq, duration, volume, type) {
-  if (!state.audioCtx || state.audioCtx.state !== "running" || !freq) return;
+function playMusicNote(freq, duration, volume, type, attack = 0.02) {
+  if (!state.audioCtx || state.audioCtx.state !== "running" || !freq || !musicBus) return;
   const now = state.audioCtx.currentTime;
   const osc = state.audioCtx.createOscillator();
   const gain = state.audioCtx.createGain();
@@ -672,13 +716,13 @@ function playMusicNote(freq, duration, volume, type) {
   osc.frequency.setValueAtTime(freq, now);
 
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(volume, now + attack);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
   osc.connect(gain);
-  gain.connect(state.audioCtx.destination);
+  gain.connect(musicBus);
   osc.start(now);
-  osc.stop(now + duration + 0.03);
+  osc.stop(now + duration + 0.04);
 }
 
 function startKidsMusic() {
@@ -689,18 +733,24 @@ function startKidsMusic() {
   state.musicPlaying = true;
   updateSoundButtonUI();
 
-  const stepMs = 240; // ~125 BPM playful eighth-note bounce
+  const stepMs = 235;
   const playStep = () => {
     if (!state.soundEnabled || !state.musicPlaying) return;
     const idx = state.musicStep % KIDS_MELODY.length;
     const mel = KIDS_MELODY[idx];
     const bass = KIDS_BASS[idx];
+    const chord = KIDS_CHORDS[idx];
+
     if (mel) {
-      playMusicNote(mel, 0.36, 0.045, "sine");
-      playMusicNote(mel * 2, 0.18, 0.012, "triangle");
+      // Warm celesta/kalimba lead + gentle octave shimmer
+      playMusicNote(mel, 0.48, 0.046, "sine", 0.018);
+      playMusicNote(mel * 2, 0.24, 0.011, "triangle", 0.015);
     }
     if (bass) {
-      playMusicNote(bass, 0.45, 0.025, "triangle");
+      playMusicNote(bass, 0.56, 0.028, "triangle", 0.025);
+    }
+    if (chord) {
+      chord.forEach((f) => playMusicNote(f, 1.75, 0.014, "sine", 0.14));
     }
     state.musicStep = (state.musicStep + 1) % KIDS_MELODY.length;
   };

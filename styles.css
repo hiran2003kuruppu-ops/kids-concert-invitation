@@ -210,23 +210,34 @@ body {
 }
 
 /* =========================================
-   LUSH LAYERED GRASSY MEADOW & WILDFLOWERS
+   STORYBOOK MEADOW ARTWORK & GRASSY FOREGROUND
    ========================================= */
+.meadow-artwork-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.meadow-artwork {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.96;
+}
+
 .meadow-landscape {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: clamp(210px, 34dvh, 330px);
+  height: clamp(85px, 14dvh, 140px);
   pointer-events: none;
-}
-
-.meadow-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 .grass-blades-layer {
@@ -250,76 +261,12 @@ body {
 
 .meadow-flower {
   position: absolute;
-  bottom: var(--fl-bottom, 18px);
+  bottom: var(--fl-bottom, 12px);
   left: var(--fl-left, 20%);
-  font-size: var(--fl-size, 22px);
+  font-size: var(--fl-size, 20px);
   transform-origin: bottom center;
   filter: drop-shadow(0 3px 5px rgba(20, 83, 45, 0.35));
   animation: grassSway var(--fl-dur, 4s) ease-in-out infinite alternate var(--fl-delay, 0s);
-}
-
-/* Playground Equipment & Singing School Kids on the Meadow */
-.meadow-playground {
-  position: absolute;
-  left: clamp(6px, 3vw, 48px);
-  bottom: 14px;
-  width: clamp(142px, 24vw, 250px);
-  pointer-events: none;
-  filter: drop-shadow(0 8px 14px rgba(15, 45, 25, 0.25));
-}
-
-.meadow-singers {
-  position: absolute;
-  right: clamp(6px, 3vw, 48px);
-  bottom: 12px;
-  width: clamp(132px, 22vw, 232px);
-  pointer-events: none;
-  filter: drop-shadow(0 8px 14px rgba(15, 45, 25, 0.25));
-}
-
-.playground-svg,
-.singers-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-
-.swing-rider {
-  transform-origin: 194px 34px;
-  animation: swingRide 2.8s ease-in-out infinite alternate;
-}
-
-@keyframes swingRide {
-  0% { transform: rotate(-14deg); }
-  100% { transform: rotate(14deg); }
-}
-
-.kid-bob {
-  transform-origin: bottom center;
-  animation: kidBob 1.3s ease-in-out infinite alternate;
-}
-
-.kid-2 {
-  animation-delay: 0.45s;
-}
-
-@keyframes kidBob {
-  0% { transform: translateY(0) rotate(-1.5deg); }
-  100% { transform: translateY(-4px) rotate(1.5deg); }
-}
-
-.singer-note {
-  font-weight: 800;
-  animation: singerNoteFloat 2.4s ease-in-out infinite;
-}
-
-.sn2 { animation-delay: 0.6s; }
-.sn3 { animation-delay: 1.2s; }
-
-@keyframes singerNoteFloat {
-  0%, 100% { transform: translateY(0) scale(0.95); opacity: 0.72; }
-  50% { transform: translateY(-8px) scale(1.15); opacity: 1; }
 }
 
 /* Live realistic butterflies fluttering around the meadow on page 1 */
@@ -1101,20 +1048,19 @@ body {
 .kids-stage-banner {
   margin: 0 auto 14px;
   border-radius: 18px;
-  border: 2px solid #fde68a;
+  border: 2.5px solid #fde68a;
   overflow: hidden;
-  box-shadow: 0 8px 20px rgba(91, 33, 182, 0.12);
+  box-shadow: 0 10px 24px rgba(91, 33, 182, 0.14);
+  background: #fffbeb;
 }
 
-.stage-kids-svg {
+.stage-banner-img {
   width: 100%;
   height: auto;
+  max-height: 210px;
+  object-fit: cover;
+  object-position: center 45%;
   display: block;
-}
-
-.banner-balloons {
-  transform-origin: center bottom;
-  animation: grassSway 3.4s ease-in-out infinite alternate;
 }
 
 .countdown-strip {
@@ -1483,17 +1429,11 @@ body {
 /* =========================================
    RESPONSIVE & REDUCED MOTION
    ========================================= */
-@media (max-width: 720px) {
-  .meadow-playground {
-    width: 132px;
-    left: 2px;
-    bottom: 6px;
-  }
-
-  .meadow-singers {
-    width: 124px;
-    right: 2px;
-    bottom: 6px;
+@media (max-width: 760px) {
+  .meadow-artwork {
+    height: clamp(255px, 40dvh, 360px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 22%);
   }
 }
 
