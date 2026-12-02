@@ -3,18 +3,18 @@
    Colorful Grassy Meadow & Realistic Multi-Species Butterflies
    ============================================================ */
 const DEFAULT_CONFIG = {
-  school: "Little Stars Primary School",
-  title: "Wings of Melody",
-  subtitle: "Annual Kids' Concert & Musical Showcase",
-  date: "Saturday, December 19, 2026",
-  isoDateTime: "2026-12-19T16:00",
-  time: "4:00 PM – 6:30 PM",
-  doors: "Doors open at 3:30 PM",
-  venue: "Harmony Hall, Main School Auditorium",
-  address: "123 Sunshine Avenue, Campus Gate 2",
-  highlights: "🦋 Butterfly Opening Dance, 🎤 Little Choir, 🧚 Fairy-Tale Musical, 🌟 Grand Finale",
+  school: "Cambridge Pre-School (CPS)",
+  title: "Butterflies in Colours...",
+  subtitle: "Cambridge Live in Concert 2026",
+  date: "Sunday, December 13th, 2026",
+  isoDateTime: "2026-12-13T13:30",
+  time: "1:30 PM",
+  doors: "",
+  venue: "At Naiwala Saniro Theatre",
+  address: "Naiwala, Veyangoda",
+  highlights: "🦋 Butterflies in Colours, 🎤 Kids Choir & Singing, 🎸 Live Music & Dance, 🌟 Grand Finale",
   whatsapp: "",
-  note: "Join us for an enchanting evening of songs, dances, and fairy-tale performances by our talented little stars! Smart festive attire encouraged."
+  note: "Uniform Notice: All performing kids must wear the official Cambridge Pre-School uniform (white short-sleeve shirt, navy blue tie & navy blue skirt/shorts with white socks)."
 };
 
 const REAL_BUTTERFLY_SPECIES = [
