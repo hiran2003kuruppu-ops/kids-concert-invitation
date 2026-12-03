@@ -11,7 +11,8 @@ const DEFAULT_CONFIG = {
   time: "1:30 PM",
   doors: "",
   venue: "At Naiwala Saniro Theatre",
-  address: "Naiwala, Veyangoda",
+  address: "New Saniro Auditorium, Naiwala",
+  mapUrl: "https://maps.app.goo.gl/4cMXUt1GPKvr6UE57?g_st=aw",
   highlights: "🦋 Butterflies in Colours, 🎤 Kids Choir & Singing, 🎸 Live Music & Dance, 🌟 Grand Finale",
   whatsapp: "",
   note: "Join us for a joyful afternoon of songs, music, and colourful performances by our talented little stars!"
@@ -140,6 +141,7 @@ const els = {
     doors: document.getElementById("inputDoors"),
     venue: document.getElementById("inputVenue"),
     address: document.getElementById("inputAddress"),
+    mapUrl: document.getElementById("inputMapUrl"),
     highlights: document.getElementById("inputHighlights"),
     whatsapp: document.getElementById("inputWhatsapp"),
     note: document.getElementById("inputNote")
@@ -223,7 +225,7 @@ function renderInvitation() {
 
   document.title = `${c.title} | ${c.school}`;
   const mapQuery = encodeURIComponent([c.venue, c.address].filter(Boolean).join(", "));
-  els.mapBtn.href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+  els.mapBtn.href = c.mapUrl || `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   updateCountdown();
 }
